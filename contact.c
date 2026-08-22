@@ -246,7 +246,32 @@ void createContact(AddressBook *addressBook)
         printf("Maximum attempts reached.\n");
         return;
     }
+    /* EMAIL */
+    attempts = 0;
 
+    while (attempts < 3)
+    {
+        printf("Enter email: ");
+        scanf(" %49s", email);
+
+        if (ValidEmail(addressBook, email))
+        {
+            printf("Valid email\n");
+            break;
+        }
+        else
+        {
+            attempts++;
+            printf("Invalid email\n");
+            printf("Attempts left: %d\n", 3 - attempts);
+        }
+    }
+
+    if (attempts == 3)
+    {
+        printf("Maximum attempts reached.\n");
+        return;
+    }
 
 
 
