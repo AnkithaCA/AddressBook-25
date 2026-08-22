@@ -186,6 +186,39 @@ int ValidEmail(AddressBook *addressBook, char email[])
 
         return 1;
 }
+
+void createContact(AddressBook *addressBook)
+{
+    char name[50];
+    char num[20];
+    char email[50];
+
+    int attempts = 0;
+
+    /* NAME */
+    while (attempts < 3)
+    {
+        printf("Enter name: ");
+        scanf(" %[^\n]", name);
+
+        if (ValidName(addressBook, name))
+        {
+            printf("Valid name\n");
+            break;
+        }
+        else
+        {
+            attempts++;
+            printf("Invalid name\n");
+            printf("Attempts left: %d\n", 3 - attempts);
+        }
+    }
+
+    if (attempts == 3)
+    {
+        printf("Maximum attempts reached.\n");
+        return;
+    }
     
 
 
