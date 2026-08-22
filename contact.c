@@ -220,6 +220,33 @@ void createContact(AddressBook *addressBook)
         return;
     }
     
+    /* PHONE */
+    attempts = 0;
+
+    while (attempts < 3)
+    {
+        printf("Enter phone number: ");
+        scanf(" %19s", num);
+
+        if (ValidPhone(addressBook, num))
+        {
+            printf("Valid phone number\n");
+            break;
+        }
+        else
+        {
+            attempts++;
+            printf("Invalid phone number\n");
+            printf("Attempts left: %d\n", 3 - attempts);
+        }
+    }
+
+    if (attempts == 3)
+    {
+        printf("Maximum attempts reached.\n");
+        return;
+    }
+
 
 
 
