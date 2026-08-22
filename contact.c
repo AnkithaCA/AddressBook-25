@@ -149,7 +149,43 @@ int ValidPhone(AddressBook *addressBook, char num[])
 
     return 1;
 }
+int ValidEmail(AddressBook *addressBook, char email[])
+{
+    int i;
+    int at = 0;
+    int dot = 0;
 
+    /* Check @ and . */
+    for (i = 0; email[i] != '\0'; i++)
+    {
+        if (email[i] == '@')
+        {
+            at++;
+        }
+
+        if (email[i] == '.')
+        {
+            dot++;
+        }
+    }
+
+        if (at != 1 || dot < 1)
+        {
+             return 0;
+        }
+
+        /* Check duplicate email */
+         for (i = 0; i < addressBook->contactCount; i++)
+          {
+            if (strcmp(addressBook->contacts[i].email, email) == 0)
+            {
+               printf("Email already exists.\n");
+            return 0;
+            }
+        }
+
+        return 1;
+}
     
 
 
