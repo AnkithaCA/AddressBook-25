@@ -122,6 +122,36 @@ int ValidName(AddressBook *addressBook, char name[])
 
     return 1;
 }
+int ValidPhone(AddressBook *addressBook, char num[])
+{
+    int i;
+    /*Phone number must contain 10 digits*/
+    if(strlen(num)!= 10)
+    {
+        return 0;
+    }
+    for(i=0;num[i]!='\0';i++)
+    {
+        if(num[i]<'0'||num[i]>'9')
+        {
+            return 0;
+        }
+    }
+     /* Check duplicate phone number */
+    for (i = 0; i < addressBook->contactCount; i++)
+    {
+        if (strcmp(addressBook->contacts[i].phone, num) == 0)
+        {
+            printf("Phone number already exists.\n");
+            return 0;
+        }
+    }
+
+    return 1;
+}
+
+    
+
 
 
 
