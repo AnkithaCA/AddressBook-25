@@ -95,12 +95,38 @@ void saveAndExit(AddressBook *addressBook) {
     exit(EXIT_SUCCESS); // Exit the program
 }
 
-
-void createContact(AddressBook *addressBook)
+int ValidName(AddressBook *addressBook, char name[])
 {
-	
-    
+    int i;
+
+    /* Check only alphabets and spaces */
+    for (i = 0; name[i] != '\0'; i++)
+    {
+        if (!((name[i] >= 'A' && name[i] <= 'Z') ||
+              (name[i] >= 'a' && name[i] <= 'z') ||
+              name[i] == ' '))
+        {
+            return 0;
+        }
+    }
+
+    /* Check duplicate name */
+    for (i = 0; i < addressBook->contactCount; i++)
+    {
+        if (strcmp(addressBook->contacts[i].name, name) == 0)
+        {
+            printf("Name already exists.\n");
+            return 0;
+        }
+    }
+
+    return 1;
 }
+
+
+
+
+
 
 void searchContact(AddressBook *addressBook) 
 {
