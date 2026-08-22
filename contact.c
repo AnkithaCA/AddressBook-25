@@ -24,27 +24,22 @@ void listContacts(AddressBook *addressBook, int sortCriteria)
                 }
             }
         }
-         break;
-        case 2 :printf("Sorting by phone : \n");
+        break;
+        case 2 :
+        printf("Sorting by phone : \n");
         for(int i=0;i<addressBook->contactCount-1;i++)
         {
             for(int j=0;j<addressBook->contactCount-i-1;j++)
             {
                 if(strcmp(addressBook->contacts[j].phone,addressBook->contacts[j+1].phone)>0)
                 {
-                    Contact temp=addressBook->contacts[j];//swap two contacts
+                    Contact temp=addressBook->contacts[j];
                     addressBook->contacts[j]=addressBook->contacts[j+1];
                     addressBook->contacts[j+1]=temp;
                 }
             }
         }
-        printf("Idx No\tName\t\tPhone\t\tEmail\n");
-        for(int i=0;i<addressBook->contactCount;i++)  
-        {
-            printf("%d\t%s\t%s\t%s\n",i+1,addressBook->contacts[i].name,addressBook->contacts[i].phone,addressBook->contacts[i].email);
-        }
-
-            break;
+        break;
         case 3:printf("Sorting by email : \n");
         for(int i=0;i<addressBook->contactCount-1;i++)
         {
