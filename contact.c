@@ -28,6 +28,7 @@ void listContacts(AddressBook *addressBook, int sortCriteria)
     
     }
 }
+
 void initialize(AddressBook *addressBook) {
     addressBook->contactCount = 0;
     
