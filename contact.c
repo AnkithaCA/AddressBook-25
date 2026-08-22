@@ -60,8 +60,28 @@ void listContacts(AddressBook *addressBook, int sortCriteria)
             break;
 
     
+        
+    default:
+            printf("Invalid sorting choice\n");
+            return;
+    }
+
+    printf("\nIdx No\tName\t\tPhone\t\tEmail\n");
+
+    for (int i = 0; i < addressBook->contactCount; i++)
+    {
+        printf("%d\t%s\t\t%s\t\t%s\n",
+               i + 1,
+               addressBook->contacts[i].name,
+               addressBook->contacts[i].phone,
+               addressBook->contacts[i].email);
     }
 }
+
+            
+
+
+
 
 void initialize(AddressBook *addressBook) {
     addressBook->contactCount = 0;
@@ -78,7 +98,7 @@ void saveAndExit(AddressBook *addressBook) {
 
 void createContact(AddressBook *addressBook)
 {
-	/* Define the logic to create a Contacts */
+	
     
 }
 
