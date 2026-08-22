@@ -24,6 +24,23 @@ void listContacts(AddressBook *addressBook, int sortCriteria)
                 }
             }
             break;
+        
+        case 2:
+        printf("Sorting by phone:\n");
+           for (int i = 0; i < addressBook->contactCount - 1; i++)
+            {
+                for (int j = 0; j < addressBook->contactCount - i - 1; j++)
+                {
+                    if (strcmp(addressBook->contacts[j].phone ,
+                               addressBook->contacts[j + 1].phone) > 0)
+                    {
+                        Contact temp = addressBook->contacts[j];
+                        addressBook->contacts[j] = addressBook->contacts[j + 1];
+                        addressBook->contacts[j + 1] = temp;
+                    }
+                }
+            }
+            break;
 
     
     }
