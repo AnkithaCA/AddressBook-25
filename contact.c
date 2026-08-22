@@ -272,6 +272,20 @@ void createContact(AddressBook *addressBook)
         printf("Maximum attempts reached.\n");
         return;
     }
+    
+    /* STORE CONTACT */
+
+    strcpy(addressBook->contacts[addressBook->contactCount].name, name);
+
+    strcpy(addressBook->contacts[addressBook->contactCount].phone, num);
+
+    strcpy(addressBook->contacts[addressBook->contactCount].email, email);
+
+    addressBook->contactCount++;
+
+    printf("\nContact created successfully\n");
+}
+
 
 
 
