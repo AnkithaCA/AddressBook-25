@@ -1,0 +1,65 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "contact.h"
+#include "file.h"
+
+void listContacts(AddressBook *addressBook, int sortCriteria) 
+{
+    switch (sortCriteria)
+    {
+        case 1:
+            printf("Sorting by name:\n");
+            for (int i = 0; i < addressBook->contactCount - 1; i++)
+            {
+                for (int j = 0; j < addressBook->contactCount - i - 1; j++)
+                {
+                    if (strcmp(addressBook->contacts[j].name,
+                               addressBook->contacts[j + 1].name) > 0)
+                    {
+                        Contact temp = addressBook->contacts[j];
+                        addressBook->contacts[j] = addressBook->contacts[j + 1];
+                        addressBook->contacts[j + 1] = temp;
+                    }
+                }
+            }
+            break;
+
+    
+    }
+}
+void initialize(AddressBook *addressBook) {
+    addressBook->contactCount = 0;
+    
+    // Load contacts from file during initialization (After files)
+    //loadContactsFromFile(addressBook);
+}
+
+void saveAndExit(AddressBook *addressBook) {
+    saveContactsToFile(addressBook); // Save contacts to file
+    exit(EXIT_SUCCESS); // Exit the program
+}
+
+
+void createContact(AddressBook *addressBook)
+{
+	/* Define the logic to create a Contacts */
+    
+}
+
+void searchContact(AddressBook *addressBook) 
+{
+    /* Define the logic for search */
+}
+
+void editContact(AddressBook *addressBook)
+{
+	/* Define the logic for Editcontact */
+    
+}
+
+void deleteContact(AddressBook *addressBook)
+{
+	/* Define the logic for deletecontact */
+   
+}
