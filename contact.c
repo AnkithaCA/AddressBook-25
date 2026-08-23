@@ -3,6 +3,7 @@
 #include <string.h>
 #include "contact.h"
 #include "file.h"
+//this file contains Create,Search,Edit,Delete,List and Validation Functions.
 
 void listContacts(AddressBook *addressBook, int sortCriteria) 
 {
@@ -77,13 +78,8 @@ void listContacts(AddressBook *addressBook, int sortCriteria)
                addressBook->contacts[i].email);
     }
 }
-
-            
-
-
-
-
-void initialize(AddressBook *addressBook) {
+void initialize(AddressBook *addressBook)
+ {
     addressBook->contactCount = 0;
     
     // Load contacts from file during initialization (After files)
@@ -285,18 +281,42 @@ void createContact(AddressBook *addressBook)
 
     printf("\nContact created successfully\n");
 }
-
-
-
-
-
-
-
-
-void searchContact(AddressBook *addressBook) 
+    int arr[100];//global declaration of array to store ondex value
+    int count=0;
+    void SearchByNAME(AddressBook *addressBook)
 {
-    /* Define the logic for search */
+    char name[50];
+    int found = 0;
+
+    count = 0;
+
+    printf("Enter the name: ");
+    scanf(" %49[^\n]", name);
+
+    for (int i = 0; i < addressBook->contactCount; i++)
+    {
+        if (strcmp(name, addressBook->contacts[i].name) == 0)
+        {
+            arr[count] = i;
+            count++;
+
+            printf("------------------------------\n");
+            printf("Serial No : %d\n", count);
+            printf("Name      : %s\n", addressBook->contacts[i].name);
+            printf("Phone     : %s\n", addressBook->contacts[i].phone);
+            printf("Email     : %s\n", addressBook->contacts[i].email);
+            printf("------------------------------\n");
+
+            found = 1;
+        }
+    }
+
+    if (found == 0)
+    {
+        printf("Contact not found.\n");
+    }
 }
+
 
 void editContact(AddressBook *addressBook)
 {
