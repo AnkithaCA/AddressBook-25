@@ -449,6 +449,38 @@ void EditbyName(AddressBook *addressBook, int idx)
 
     printf("Maximum attempts reached. Name not updated.\n");
 }
+void EditbyNum(AddressBook *addressBook, int idx)
+{
+    char newNum[20];
+    int attempt = 0;
+
+    while (attempt < 3)
+    {
+        printf("Enter new phone number: ");
+        scanf(" %19s", newNum);
+
+        /* Allow keeping the same number */
+        if (strcmp(newNum, addressBook->contacts[idx].phone) == 0)
+        {
+            printf("Phone number is unchanged.\n");
+            return;
+        }
+
+        if (ValidPhone(addressBook, newNum))
+        {
+            strcpy(addressBook->contacts[idx].phone, newNum);
+            printf("Phone number updated successfully.\n");
+            return;
+        }
+        else
+        {
+            attempt++;
+            printf("Attempts left: %d\n", 3 - attempt);
+        }
+    }
+
+    printf("Maximum attempts reached. Phone number not updated.\n");
+}
 
 void deleteContact(AddressBook *addressBook)
 {
