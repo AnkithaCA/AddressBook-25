@@ -513,6 +513,62 @@ void EditbyEmail(AddressBook *addressBook, int idx)
 
     printf("Maximum attempts reached. Email not updated.\n");
 }
+void editContact(AddressBook *addressBook)
+{
+    int SlNo;
+    int idx;
+    int choice;
+
+    // Search for the contact first
+    searchContact(addressBook);
+
+    if (count == 0)
+    {
+        printf("Contact not found.\n");
+        return;
+    }
+
+    printf("Select Contact Serial Number: ");
+    scanf("%d", &SlNo);
+
+    if (SlNo < 1 || SlNo > count)
+    {
+        printf("Invalid Serial Number.\n");
+        return;
+    }
+
+    idx = arr[SlNo - 1];
+
+    printf("\n----------- EDIT MENU -----------\n");
+    printf("1. Edit Name\n");
+    printf("2. Edit Phone Number\n");
+    printf("3. Edit Email\n");
+    printf("4. Exit\n");
+
+    printf("Enter your choice: ");
+    scanf("%d", &choice);
+
+    switch (choice)
+    {
+        case 1:
+            EditbyName(addressBook, idx);
+            break;
+
+        case 2:
+            EditbyNum(addressBook, idx);
+            break;
+
+        case 3:
+            EditbyEmail(addressBook, idx);
+            break;
+
+        case 4:
+            return;
+
+        default:
+            printf("Invalid choice.\n");
+    }
+}
 
 void deleteContact(AddressBook *addressBook)
 {
