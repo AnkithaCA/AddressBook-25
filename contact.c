@@ -349,7 +349,39 @@ void SearchByNUM(AddressBook *addressBook)
         printf("Contact not found.\n");
     }
 }    
+void SearchByEMAIL(AddressBook *addressBook)
+{
+    char email[50];
+    int found = 0;
 
+    count = 0;
+
+    printf("Enter the email: ");
+    scanf(" %49s", email);
+
+    for (int i = 0; i < addressBook->contactCount; i++)
+    {
+        if (strcmp(email, addressBook->contacts[i].email) == 0)
+        {
+            arr[count] = i;
+            count++;
+
+            printf("------------------------------\n");
+            printf("Serial No : %d\n", count);
+            printf("Name      : %s\n", addressBook->contacts[i].name);
+            printf("Phone     : %s\n", addressBook->contacts[i].phone);
+            printf("Email     : %s\n", addressBook->contacts[i].email);
+            printf("------------------------------\n");
+
+            found = 1;
+        }
+    }
+
+    if (found == 0)
+    {
+        printf("Contact not found.\n");
+    }
+}
 
 void editContact(AddressBook *addressBook)
 {
