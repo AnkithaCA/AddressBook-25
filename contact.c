@@ -86,9 +86,31 @@ void initialize(AddressBook *addressBook)
     //loadContactsFromFile(addressBook);
 }
 
-void saveAndExit(AddressBook *addressBook) {
-    saveContactsToFile(addressBook); // Save contacts to file
-    exit(EXIT_SUCCESS); // Exit the program
+void saveAndExit(AddressBook *addressBook) 
+{
+   {
+    FILE *fp;
+
+    fp = fopen("contacts.txt", "w");
+
+    if (fp == NULL)
+    {
+        printf("Error opening file.\n");
+        return;
+    }
+
+    for (int i = 0; i < addressBook->contactCount; i++)
+    {
+        fprintf(fp, "%s,%s,%s\n",
+                addressBook->contacts[i].name,
+                addressBook->contacts[i].phone,
+                addressBook->contacts[i].email);
+    }
+
+    fclose(fp);
+
+    printf("Contacts saved successfully.\n");
+}   
 }
 
 int ValidName(AddressBook *addressBook, char name[])
