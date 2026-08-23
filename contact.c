@@ -382,6 +382,40 @@ void SearchByEMAIL(AddressBook *addressBook)
         printf("Contact not found.\n");
     }
 }
+void searchContact(AddressBook *addressBook)
+{
+    printf(
+        "--------Search Contact---------\n"
+        "1.Search by Name\n"
+        "2.Search by Phone Number\n"
+        "3.Search by Email\n"
+        "4.Exit\n"
+    );
+    int choice;
+    {
+        printf("Enter your choice: ");
+        scanf("%d",&choice);
+        switch(choice)
+        {
+            case 1:
+              SearchByNAME(addressBook);
+              break;
+            case 2:  
+              SearchByNUM(addressBook);
+              break;
+            case 3:
+              SearchByEMAIL(addressBook);
+              break;
+            case 4:
+              break;
+            
+            default:
+            printf("Invalid choice");
+               break;
+            }
+            return;
+    }
+}
 
 void editContact(AddressBook *addressBook)
 {
