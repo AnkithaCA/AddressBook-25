@@ -572,6 +572,50 @@ void editContact(AddressBook *addressBook)
 
 void deleteContact(AddressBook *addressBook)
 {
-	/* Define the logic for deletecontact */
-   
+    int SlNo;
+    int idx;
+    char ch;
+
+    // Search the contact first
+    searchContact(addressBook);
+
+    if (count == 0)
+    {
+        printf("Contact not found.\n");
+        return;
+    }
+
+    printf("Select Contact Serial Number: ");
+    scanf("%d", &SlNo);
+
+    if (SlNo < 1 || SlNo > count)
+    {
+        printf("Invalid Serial Number.\n");
+        return;
+    }
+
+    // Get the actual index in the contacts array
+    idx = arr[SlNo - 1];
+
+    printf("Do you want to delete this contact? (Y/N): ");
+    scanf(" %c", &ch);
+
+    if (ch == 'Y' || ch == 'y')
+    {
+        // Shift all contacts one position to the left
+        for (int i = idx; i < addressBook->contactCount - 1; i++)
+        {
+            addressBook->contacts[i] = addressBook->contacts[i + 1];
+        }
+
+        addressBook->contactCount--;
+
+        printf("Contact deleted successfully.\n");
+    }
+    else
+    {
+        printf("Deletion cancelled.\n");
+    }
 }
+   
+
