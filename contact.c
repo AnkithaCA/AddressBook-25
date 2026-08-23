@@ -417,10 +417,37 @@ void searchContact(AddressBook *addressBook)
     }
 }
 
-void editContact(AddressBook *addressBook)
+void EditbyName(AddressBook *addressBook, int idx)
 {
-	/* Define the logic for Editcontact */
-    
+    char newName[50];
+    int attempt = 0;
+
+    while (attempt < 3)
+    {
+        printf("Enter new name: ");
+        scanf(" %49[^\n]", newName);
+
+        // Allow keeping the same name
+        if (strcmp(newName, addressBook->contacts[idx].name) == 0)
+        {
+            printf("Name is unchanged.\n");
+            return;
+        }
+
+        if (ValidName(addressBook, newName))
+        {
+            strcpy(addressBook->contacts[idx].name, newName);
+            printf("Name updated successfully.\n");
+            return;
+        }
+        else
+        {
+            attempt++;
+            printf("Attempts left: %d\n", 3 - attempt);
+        }
+    }
+
+    printf("Maximum attempts reached. Name not updated.\n");
 }
 
 void deleteContact(AddressBook *addressBook)
