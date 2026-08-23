@@ -576,6 +576,13 @@ void deleteContact(AddressBook *addressBook)
     int idx;
     char ch;
 
+    // check if addressbook is empty
+    if (addressBook->contactCount == 0)
+    {
+        printf("Address Book is empty.\n");
+        return;
+    }
+
     // Search the contact first
     searchContact(addressBook);
 
