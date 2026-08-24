@@ -17,7 +17,7 @@ int main() {
     	printf("6. Save contacts\n");		
         printf("7. Exit\n");
         printf("Enter your choice: ");
-        scanf("%d", &choice);
+        scanf(" %d", &choice);
         
         switch (choice) {
             case 1:

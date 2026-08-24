@@ -7,6 +7,8 @@
 
 void listContacts(AddressBook *addressBook, int sortCriteria) 
 {
+    printf("Sort by 1.name: 2.phone 3.email\n");
+    scanf(" %d", &sortCriteria);
     switch (sortCriteria)
     {
         case 1:
